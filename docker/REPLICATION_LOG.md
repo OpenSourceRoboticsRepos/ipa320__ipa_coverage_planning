@@ -4,23 +4,23 @@ year: 2016
 repo: ipa320__ipa_coverage_planning
 url: https://github.com/ipa320/ipa_coverage_planning
 commit: 986c183
-paper: Room segmentation: Survey, implementation, and analysis
+paper: "Room segmentation: Survey, implementation, and analysis"
 languages: C++
 ros: ROS 1 Noetic
 upstream_docker: none
 replication_files: CLAUDE.md, Dockerfile, docker/run_demo.sh, docker/osrr_room_seg_demo/ (package.xml, CMakeLists.txt, src/eval_subset.cpp)
 base_image: ros:noetic-ros-base-focal
-gpu_required: no
+gpu_required: "no"
 data: bundled (common/files/test_maps with ground-truth segmentations, pre-trained AdaBoost/VRF classifier models)
 demo: room_segmentation_server action server + headless evaluation client run all 5 algorithms (morphological, distance, Voronoi, semantic, VRF) on 4 bundled maps and score them against ground truth with the upstream EvaluationSegmentation code
 run_command: docker build --progress=plain -t osrr/ipa320__ipa_coverage_planning:demo . && docker run --rm --name osrr_ipaseg -e ROS_DOMAIN_ID=189 osrr/ipa320__ipa_coverage_planning:demo
 result: partial
-result_detail: 4 maps x 5 algorithms = 20 segmentations, 0 failures; mean macro recall/precision morph 0.889/0.742, distance 0.870/0.891, Voronoi 0.805/0.880, semantic 0.833/0.752, VRF 0.866/0.819; RESULT: PASS
+result_detail: "4 maps x 5 algorithms = 20 segmentations, 0 failures; mean macro recall/precision morph 0.889/0.742, distance 0.870/0.891, Voronoi 0.805/0.880, semantic 0.833/0.752, VRF 0.866/0.819; RESULT: PASS"
 fixes: none to upstream code; added a headless subset evaluation client (upstream evaluation node is hardcoded to 40 maps x 5 algorithms and upstream client opens imshow windows); client must run in namespace room_segmentation
 image_size: 3.07 GB
 build_minutes: 3
 work_minutes: 25
-date: 2026-12-06
+date: "2026-12-06"
 ---
 
 ## Summary
