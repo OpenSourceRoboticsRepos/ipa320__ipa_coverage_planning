@@ -86,7 +86,8 @@ Timings are from a heavily loaded host (load average 9 to 39, 3 CPUs for the con
 ## How to reproduce
 
 ```bash
-cd /data/ecervera/OSRR/ICRA/2016/repos/ipa320__ipa_coverage_planning
+git clone -b osrr-replication https://github.com/OpenSourceRoboticsRepos/ipa320__ipa_coverage_planning.git
+cd ipa320__ipa_coverage_planning
 docker build --progress=plain -t osrr/ipa320__ipa_coverage_planning:demo .
 docker run --rm --name osrr_ipaseg -e ROS_DOMAIN_ID=189 -v $PWD/out:/out osrr/ipa320__ipa_coverage_planning:demo
 # subset/other maps: -e MAPS=lab_ipa,office_e,NLB_furnitures -e ALGOS=1,2,3,4,5
