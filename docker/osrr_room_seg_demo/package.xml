@@ -1,0 +1,17 @@
+<?xml version="1.0"?>
+<package format="2">
+  <name>osrr_room_seg_demo</name>
+  <version>0.0.1</version>
+  <description>OSRR replication: headless evaluation client for ipa_room_segmentation (subset of the ICRA 2016 benchmark).</description>
+  <maintainer email="none@example.com">osrr</maintainer>
+  <license>LGPL</license>
+  <buildtool_depend>catkin</buildtool_depend>
+  <depend>actionlib</depend>
+  <depend>cv_bridge</depend>
+  <depend>dynamic_reconfigure</depend>
+  <depend>ipa_building_msgs</depend>
+  <depend>ipa_room_segmentation</depend>
+  <depend>roscpp</depend>
+  <depend>roslib</depend>
+  <depend>sensor_msgs</depend>
+</package>
